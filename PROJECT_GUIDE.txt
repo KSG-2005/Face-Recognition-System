@@ -1,0 +1,161 @@
+====================================================================
+ ROLLCALL - PROJECT GUIDE
+ How to run it on a new PC, put it on GitHub, and use it in your
+ resume / interviews. Keep this file with the project.
+====================================================================
+
+
+--------------------------------------------------------------------
+ 1. RUNNING THE PROJECT ON A NEW SYSTEM (new laptop, lab PC, etc.)
+--------------------------------------------------------------------
+
+What you need to copy:
+  - the whole face-attendance-system folder
+  - EXCEPT these folders, do NOT copy them (they get recreated):
+      .venv\      (virtual environment, belongs to the old PC)
+      __pycache__ (auto-generated)
+  - data\ is optional. Copy it ONLY if you want to keep the already
+    registered students and attendance history. Leave it out for a
+    fresh start.
+  - models\ is optional. If you copy it, the new PC will not need
+    internet at all. If you skip it, first launch downloads the two
+    model files (about 40 MB, one time).
+
+Steps on the new PC:
+  1. Install Python 3.10 or newer from https://python.org
+     IMPORTANT: tick "Add python.exe to PATH" during installation.
+  2. Copy the project folder anywhere (Desktop, D drive, anywhere).
+  3. Double-click run_app.bat
+     It creates the virtual environment, installs the packages and
+     starts the app. First run takes a few minutes, later runs are
+     fast.
+  4. If the camera does not open: close Zoom/Teams, check
+     Windows Settings > Privacy > Camera, or change CAMERA_INDEX
+     from 0 to 1 in config.py.
+
+Running from VS Code instead:
+  1. Open the face-attendance-system folder in VS Code.
+  2. Terminal > New Terminal, then:
+       python -m venv .venv
+       .venv\Scripts\activate
+       pip install -r requirements.txt
+       python main.py
+  3. Next time you only need:
+       .venv\Scripts\activate
+       python main.py
+
+Building the standalone app (for demo on a PC without Python):
+  1. Double-click build_exe.bat
+  2. Take dist\RollCall.exe and copy it to any Windows PC.
+  3. First launch there needs internet once for the models
+     (or copy your models\ folder next to the exe to skip that).
+
+
+--------------------------------------------------------------------
+ 2. PUTTING THE PROJECT ON GITHUB
+--------------------------------------------------------------------
+
+One-time setup:
+  1. Make an account on https://github.com (use a sensible username,
+     it will appear on your resume).
+  2. Install Git from https://git-scm.com (default options are fine).
+  3. Tell git who you are (once per PC):
+       git config --global user.name  "Your Name"
+       git config --global user.email "your@email.com"
+
+Uploading the project (first time):
+  1. On github.com click New repository.
+       Name:        face-attendance-system  (or rollcall)
+       Visibility:  Public (so you can link it in your resume)
+       Do NOT tick "Add a README" (we already have one).
+  2. Open a terminal INSIDE the project folder and run:
+       git init
+       git add .
+       git commit -m "Face recognition attendance system"
+       git branch -M main
+       git remote add origin https://github.com/YOURUSERNAME/face-attendance-system.git
+       git push -u origin main
+  3. Refresh the GitHub page. Your code and README are there.
+
+Important, about privacy:
+  The .gitignore file already blocks data\ (student photos and the
+  attendance database) and models\ from being uploaded. NEVER remove
+  those lines. Uploading classmates' face photos to a public repo
+  would be a serious privacy mistake, and an examiner may ask about
+  exactly this.
+
+Updating GitHub after you change something:
+       git add .
+       git commit -m "short note about what changed"
+       git push
+
+Getting the project on another PC from GitHub:
+       git clone https://github.com/YOURUSERNAME/face-attendance-system.git
+  then follow section 1 (run_app.bat).
+
+Extra polish (optional but looks good):
+  - Add 2-3 screenshots of the app in a screenshots\ folder and show
+    them in the README.
+  - Fill config.py with your real college name, team members and
+    guide before your final push.
+
+
+--------------------------------------------------------------------
+ 3. RESUME / LINKEDIN / PORTFOLIO
+--------------------------------------------------------------------
+
+Project title line:
+  Face Recognition Attendance System (Python, OpenCV, SQLite)
+
+Ready-to-use resume bullets (pick 2-3, adjust honestly to what you
+personally worked on):
+
+  - Built a desktop attendance system that registers students with a
+    guided 3-pose face capture and marks attendance automatically
+    from a live camera feed.
+  - Used OpenCV deep learning models (YuNet for detection, SFace for
+    128-d face embeddings) with cosine-similarity matching; runs
+    fully offline on CPU.
+  - Designed an SQLite schema that enforces one attendance entry per
+    student per day at the database level, with late marking and a
+    configurable attendance time window.
+  - Packaged the app with PyInstaller into a single standalone exe
+    for deployment on machines without Python.
+
+Keywords for LinkedIn / ATS filters:
+  Python, OpenCV, Computer Vision, Face Recognition, Deep Learning,
+  ONNX, SQLite, CustomTkinter, PyInstaller, Git
+
+Where to put the link:
+  - Resume: add the GitHub URL next to the project title.
+  - LinkedIn: Projects section, paste the same bullets + link.
+  - If asked for a live demo in an interview, the exe on a pendrive
+    or the laptop itself works. The app needs no internet.
+
+Interview questions to be ready for (answers are in README.md):
+  - How does the face matching actually work? (embeddings + cosine)
+  - Why 3 photos per student?
+  - How do you stop duplicate attendance? (UNIQUE index, not just code)
+  - What about twins / spoofing with a photo? (threshold tuning is in
+    config.py; photo spoofing is a known limitation, mention liveness
+    detection as future work)
+  - Why SQLite and not MySQL?
+
+
+--------------------------------------------------------------------
+ 4. DEMO DAY CHECKLIST (HOD presentation)
+--------------------------------------------------------------------
+
+  [ ] config.py: real college name, team member names, guide name
+  [ ] Attendance timings set to something sensible for the demo
+      (sidebar > Attendance Timings > Edit)
+  [ ] 2-3 team members pre-registered so recognition can be shown
+      instantly, then register one volunteer live
+  [ ] Show: register -> scan -> green box + voice -> scan again
+      ("marked" already, no duplicate) -> dashboard -> export CSV
+  [ ] Keep the exe version ready as backup in case the lab PC has no
+      Python
+  [ ] Charge the laptop, test the webcam in the actual demo room if
+      possible (lighting changes recognition quality)
+
+====================================================================

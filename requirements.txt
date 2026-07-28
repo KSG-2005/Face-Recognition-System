@@ -1,0 +1,11 @@
+# RollCall - Python dependencies
+# Install with:  pip install -r requirements.txt
+
+customtkinter==5.2.2      # themed UI on top of tkinter
+opencv-python>=4.9.0      # camera + YuNet face detection + SFace recognition
+numpy>=1.24               # embedding math
+Pillow>=10.0              # frame to UI image conversion
+pyttsx3>=2.90             # offline voice feedback
+
+# --- only needed to build the standalone .exe (not to run the app) ---
+# pyinstaller>=6.0
